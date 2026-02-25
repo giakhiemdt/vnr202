@@ -1,0 +1,34 @@
+"use client"
+
+import { useEffect } from "react"
+
+export function PresentationMotion() {
+  useEffect(() => {
+    document.documentElement.classList.add("motion-enabled")
+
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
+    if (!sections.length) return
+
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+    if (media.matches || !("IntersectionObserver" in window)) {
+      sections.forEach((section) => section.classList.add("is-visible"))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, io) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add("is-visible")
+          io.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+    )
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
+
+  return null
+}
