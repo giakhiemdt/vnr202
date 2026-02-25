@@ -64,6 +64,13 @@ export function ChatbotWidget() {
   }, [isOpen])
 
   useEffect(() => {
+    window.dispatchEvent(new CustomEvent("chatbot:toggle", { detail: { open: isOpen } }))
+    return () => {
+      window.dispatchEvent(new CustomEvent("chatbot:toggle", { detail: { open: false } }))
+    }
+  }, [isOpen])
+
+  useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
   }, [messages, isLoading])
 
