@@ -82,7 +82,12 @@ export async function POST(req: Request) {
   try {
     const apiKey = process.env.GROQ_API_KEY ?? process.env.GROG_API_KEY
     if (!apiKey) {
-      return new Response("Missing GROQ_API_KEY", { status: 500 })
+      const hasGroq = Boolean(process.env.GROQ_API_KEY)
+      const hasGrog = Boolean(process.env.GROG_API_KEY)
+      return new Response(
+        `Missing GROQ_API_KEY (GROQ_API_KEY=${hasGroq ? "set" : "missing"}, GROG_API_KEY=${hasGrog ? "set" : "missing"})`,
+        { status: 500 }
+      )
     }
 
     const body = (await req.json()) as { messages?: ChatMessage[] }
@@ -169,8 +174,9 @@ export async function POST(req: Request) {
           const finalSanitized = sanitizeChunk("", true)
           if (finalSanitized) controller.enqueue(encoder.encode(finalSanitized))
           controller.close()
-        } catch {
-          controller.error(new Error("Stream failed"))
+        } catch (error) {
+          const message = error instanceof Error ? error.message : "Stream failed"
+          controller.error(new Error(message))
         }
       },
     })
@@ -181,7 +187,8 @@ export async function POST(req: Request) {
         "Cache-Control": "no-cache, no-transform",
       },
     })
-  } catch {
-    return new Response("Chat request failed", { status: 500 })
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Chat request failed"
+    return new Response(`Chat request failed: ${message}`, { status: 500 })
   }
 }

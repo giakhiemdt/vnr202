@@ -97,7 +97,8 @@ export function ChatbotWidget() {
       })
 
       if (!response.ok || !response.body) {
-        throw new Error("Chat API failed")
+        const serverMessage = await response.text().catch(() => "")
+        throw new Error(serverMessage || `Chat API failed (${response.status})`)
       }
 
       const reader = response.body.getReader()
@@ -120,7 +121,12 @@ export function ChatbotWidget() {
           return next
         })
       }
-    } catch {
+    } catch (error) {
+      const detail =
+        error instanceof Error && error.message
+          ? error.message
+          : "Xin lỗi, mình chưa lấy được phản hồi từ Groq. Bạn thử lại nhé."
+
       setMessages((prev) => {
         const next = [...prev]
         const lastIndex = next.length - 1
@@ -128,7 +134,7 @@ export function ChatbotWidget() {
         if (last?.role === "assistant" && !last.content) {
           next[lastIndex] = {
             role: "assistant",
-            content: "Xin lỗi, mình chưa lấy được phản hồi từ Groq. Bạn thử lại nhé.",
+            content: `Xin lỗi, chatbot đang gặp lỗi: ${detail}`,
           }
         }
         return next
@@ -153,7 +159,7 @@ export function ChatbotWidget() {
             </div>
             <div>
               <p className="text-sm font-semibold text-foreground">Trợ lý thuyết trình</p>
-              <p className="text-xs text-muted-foreground">Groq - qwen/qwen3-32b</p>
+              <p className="text-xs text-muted-foreground">Qwen3-32b</p>
             </div>
           </div>
           <button
