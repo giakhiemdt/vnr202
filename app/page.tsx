@@ -11,6 +11,7 @@ import { Section7KetLuan } from "@/components/presentation/section-7-ket-luan"
 import { Footer } from "@/components/presentation/footer"
 import { ChatbotWidget } from "@/components/presentation/chatbot-widget"
 import { ScrollToTopButton } from "@/components/presentation/scroll-to-top-button"
+import { NewYearSideBanners } from "@/components/presentation/new-year-side-banners"
 
 export default function Page() {
   return (
@@ -18,14 +19,17 @@ export default function Page() {
       <PresentationMotion />
       <HeroSection />
       <StickyNav />
-      <Section1MoDau />
-      <Section2BoiCanh />
-      <Section3TuDuy />
-      <Section4PhuHop />
-      <Section5BanChat />
-      <Section6LienHe />
-      <Section7KetLuan />
-      <Footer />
+      <div className="relative">
+        <NewYearSideBanners />
+        <Section1MoDau />
+        <Section2BoiCanh />
+        <Section3TuDuy />
+        <Section4PhuHop />
+        <Section5BanChat />
+        <Section6LienHe />
+        <Section7KetLuan />
+        <Footer />
+      </div>
       <ScrollToTopButton />
       <ChatbotWidget />
     </main>

@@ -16,7 +16,7 @@ const STRATEGIC_CONTEXT = `BỐ CỤC CHUẨN CỦA BÀI THUYẾT TRÌNH (I-VII)
 
 Phần I - Mở đầu vấn đề:
 - Sau cao trào cách mạng 1930–1931 và phong trào khôi phục 1932–1935, cách mạng Việt Nam bước vào giai đoạn mới.
-- Theo giáo trình (Session 5, mục “Phong trào dân chủ 1936–1939”), Đảng Cộng sản Đông Dương chuyển từ đấu tranh vũ trang trực diện sang phong trào dân chủ, dân sinh, dân quyền.
+- Trong bối cảnh mới, Đảng Cộng sản Đông Dương chuyển trọng tâm từ đấu tranh vũ trang trực diện sang phong trào dân chủ, dân sinh, dân quyền.
 - Câu hỏi trung tâm của Phần I:
   1) Đây có phải sự “thoái lui” không?
   2) Hay là biểu hiện của sự trưởng thành về tư duy chiến lược?
@@ -185,4 +185,3 @@ export async function POST(req: Request) {
     return new Response("Chat request failed", { status: 500 })
   }
 }
-

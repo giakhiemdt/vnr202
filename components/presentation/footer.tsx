@@ -13,7 +13,7 @@ export function Footer() {
           {'Biểu hiện của tư duy "nắm bắt thời cơ – linh hoạt phương pháp cách mạng"'}
         </p>
         <div className="mt-6 text-xs text-muted-foreground/60">
-          Bài thuyết trình &mdash; Group 5
+          Bài thuyết trình &mdash; Nhóm 2
         </div>
       </div>
     </footer>

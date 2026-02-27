@@ -10,9 +10,9 @@ export function Section1MoDau() {
         </p>
 
         <p>
-          Theo bố cục giáo trình <span className="font-semibold">(Session 5, mục &ldquo;Phong trào dân chủ 1936&ndash;1939&rdquo;)</span>, 
-          Đảng Cộng sản Đông Dương đã chuyển từ <strong className="text-primary">đấu tranh vũ trang trực diện</strong> sang 
-          phong trào <strong className="text-primary">dân chủ, dân sinh, dân quyền</strong>.
+          Trong bối cảnh mới, Đảng Cộng sản Đông Dương đã chuyển trọng tâm từ{" "}
+          <strong className="text-primary">đấu tranh vũ trang trực diện</strong> sang phong trào{" "}
+          <strong className="text-primary">dân chủ, dân sinh, dân quyền</strong>.
         </p>
 
         <div className="bg-card border border-border rounded-sm p-6 md:p-8 mt-8">

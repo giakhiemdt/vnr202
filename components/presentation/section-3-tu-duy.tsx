@@ -112,7 +112,7 @@ export function Section3TuDuy() {
           <div className="grid md:grid-cols-2 gap-8 mb-6">
             <div className="space-y-4 text-foreground/90 leading-relaxed">
               <p>
-                Nếu giai đoạn đầu, lực lượng cách mạng chủ yếu là <strong>công &ndash; nông</strong> (Session 4), 
+                Nếu giai đoạn đầu, lực lượng cách mạng chủ yếu là <strong>công &ndash; nông</strong>, 
                 thì 1936&ndash;1939 đã mở rộng đáng kể:
               </p>
 

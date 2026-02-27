@@ -28,7 +28,7 @@ export function Section4PhuHop() {
                 </li>
                 <li className="flex gap-3">
                   <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2.5" />
-                  <span>Hầu hết tổ chức bị tan rã (Session 5).</span>
+                  <span>Hầu hết tổ chức bị tan rã.</span>
                 </li>
                 <li className="flex gap-3">
                   <span className="flex-shrink-0 w-1.5 h-1.5 rounded-full bg-primary mt-2.5" />
